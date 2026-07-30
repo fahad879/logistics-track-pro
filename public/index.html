@@ -2,249 +2,31 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>LogiTrack Pro - Supply Chain & Warehouse Management</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        }
-
-        body {
-            background-color: #0b0f19;
-            color: #f8fafc;
-            min-height: 100vh;
-            display: flex;
-        }
-
-        /* Auth Page Styles */
-        .auth-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100vw;
-            height: 100vh;
-            background: #0b0f19;
-        }
-
-        .auth-card {
-            display: flex;
-            width: 900px;
-            max-width: 90%;
-            background: #1e293b;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-            border: 1px solid #334155;
-        }
-
-        .auth-hero {
-            flex: 1;
-            background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
-            padding: 3rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .auth-form-container {
-            flex: 1;
-            padding: 3rem;
-            background: #0f172a;
-        }
-
-        /* Main Dashboard Layout */
-        .app-container {
-            display: none;
-            width: 100%;
-            min-height: 100vh;
-        }
-
-        .sidebar {
-            width: 260px;
-            background: #0f172a;
-            border-right: 1px solid #1e293b;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .main-content {
-            flex: 1;
-            padding: 2rem;
-            background: #0b0f19;
-            overflow-y: auto;
-        }
-
-        .brand-header {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #60a5fa;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nav-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .nav-item {
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            color: #94a3b8;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-weight: 500;
-        }
-
-        .nav-item:hover, .nav-item.active {
-            background: #2563eb;
-            color: white;
-        }
-
-        /* UI Components */
-        .card {
-            background: #1e293b;
-            border-radius: 8px;
-            padding: 1.5rem;
-            border: 1px solid #334155;
-            margin-bottom: 1.5rem;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .stat-val {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-top: 0.5rem;
-        }
-
-        .page-view {
-            display: none;
-        }
-
-        .page-view.active {
-            display: block;
-        }
-
-        /* Form Inputs */
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.8rem;
-            color: #94a3b8;
-            margin-bottom: 0.35rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 0.75rem;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 6px;
-            color: white;
-            font-size: 0.95rem;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: #2563eb;
-        }
-
-        .btn {
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-primary {
-            background: #2563eb;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #1d4ed8;
-        }
-
-        /* Tables */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-
-        .data-table th, .data-table td {
-            padding: 1rem;
-            border-bottom: 1px solid #334155;
-        }
-
-        .data-table th {
-            color: #94a3b8;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-        }
-
-        /* Badges */
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .badge-success { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
-        .badge-info { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
-        .badge-warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-        .badge-secondary { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
-
-        /* Modal */
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.7);
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <!-- AUTHENTICATION PAGE -->
-    <div id="authPage" class="auth-wrapper">
-        <div class="auth-card">
-            <div class="auth-hero">
-                <div class="brand-header" style="color: white; font-size: 1.5rem;">🚚 LogiTrack Pro</div>
-                <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">Next-Gen Logistics & Fleet Management</h2>
-                <p style="color: #93c5fd; font-size: 0.95rem; line-height: 1.5;">Streamline supply chain operations, track real-time shipments, and manage warehouse distribution with enterprise precision.</p>
+    <div id="authPage" class="auth-landing">
+        <div class="auth-container">
+            <div class="auth-brand-side">
+                <div class="brand-logo">🚚 LogiTrack Pro</div>
+                <h2>Next-Gen Logistics & Fleet Management</h2>
+                <p>Streamline supply chain operations, track real-time shipments, and manage warehouse distribution with enterprise precision.</p>
+                <div class="feature-pills">
+                    <div class="pill">⚡ Real-Time Tracking</div>
+                    <div class="pill">🏬 Warehouse Analytics</div>
+                    <div class="pill">🔐 Role-Based Access</div>
+                </div>
             </div>
-            <div class="auth-form-container">
-                <h2 id="authTitle" style="margin-bottom: 0.5rem;">Welcome Back</h2>
-                <p id="authSubtitle" style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1.5rem;">Please sign in to access your dashboard</p>
+            
+            <div class="auth-card-side">
+                <div class="auth-header">
+                    <h3 id="authTitle">Welcome Back</h3>
+                    <p id="authSubtitle">Please sign in to access your dashboard</p>
+                </div>
 
                 <form id="authForm">
                     <div id="nameGroup" class="form-group" style="display: none;">
@@ -262,12 +44,12 @@
                         <input type="password" id="authPassword" class="form-input" placeholder="••••••••" required>
                     </div>
 
-                    <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Sign In to Workspace</button>
+                    <button type="submit" id="authSubmitBtn" class="auth-btn">Sign In to Workspace</button>
                 </form>
 
-                <p style="margin-top: 1.5rem; text-align: center; font-size: 0.85rem; color: #94a3b8;">
-                    <span id="toggleAuthMode" style="color: #60a5fa; cursor: pointer;">Don't have an account? <strong>Register here</strong></span>
-                </p>
+                <div class="auth-footer">
+                    <span id="toggleAuthMode">Don't have an account? <strong>Register here</strong></span>
+                </div>
             </div>
         </div>
     </div>
@@ -276,8 +58,8 @@
     <div id="appContainer" class="app-container">
         <div class="sidebar">
             <div>
-                <div class="brand-header">🚚 LogiTrack Pro</div>
-                <ul class="nav-list">
+                <div class="brand">🚚 LogiTrack Pro</div>
+                <ul class="nav-menu">
                     <li class="nav-item active" data-page="dashboardPage">📊 Dashboard</li>
                     <li class="nav-item" data-page="shipmentsPage">📦 Shipments</li>
                     <li class="nav-item" data-page="warehousesPage">🏢 Warehouses</li>
@@ -285,149 +67,152 @@
                 </ul>
             </div>
 
-            <div style="padding-top: 1rem; border-top: 1px solid #1e293b;">
-                <div id="userDisplay" style="margin-bottom: 1rem;"></div>
-                <button id="openAuthBtn" class="btn" style="width: 100%; background: #ef4444; color: white;">Logout</button>
+            <div class="user-profile-badge">
+                <div id="userDisplay" style="margin-bottom: 0.75rem;"></div>
+                <button id="openAuthBtn" class="btn-danger" style="width: 100%;">Logout</button>
             </div>
         </div>
 
         <div class="main-content">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <div class="header">
                 <h1 id="titleHeading" style="font-size: 1.8rem; font-weight: 700;">Dashboard</h1>
-                <button id="refreshBtn" class="btn" style="background: #334155; color: white;">🔄 Refresh Data</button>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="btn-secondary">🔄 Refresh Data</button>
+                </div>
             </div>
 
             <!-- VIEW 1: DASHBOARD -->
             <div id="dashboardPage" class="page-view active">
-                <div class="grid-3">
-                    <div class="card">
-                        <div style="color: #94a3b8; font-size: 0.85rem; font-weight: 600;">Total Shipments</div>
-                        <div id="statTotal" class="stat-val" style="color: #f8fafc;">0</div>
+                <div class="stats-grid" style="margin-bottom: 1.5rem;">
+                    <div class="stat-card">
+                        <h3>Total Shipments</h3>
+                        <div id="statTotal" class="value">0</div>
                     </div>
-                    <div class="card">
-                        <div style="color: #94a3b8; font-size: 0.85rem; font-weight: 600;">Pending</div>
-                        <div id="statPending" class="stat-val" style="color: #f59e0b;">0</div>
+                    <div class="stat-card">
+                        <h3>Pending</h3>
+                        <div id="statPending" class="value warning">0</div>
                     </div>
-                    <div class="card">
-                        <div style="color: #94a3b8; font-size: 0.85rem; font-weight: 600;">Delivered</div>
-                        <div id="statDelivered" class="stat-val" style="color: #10b981;">0</div>
+                    <div class="stat-card">
+                        <h3>Delivered</h3>
+                        <div id="statDelivered" class="value success">0</div>
                     </div>
                 </div>
 
                 <div class="card admin-only">
                     <h3 style="margin-bottom: 1rem; color: #f8fafc;">Quick Create Shipment</h3>
-                    <form id="quickShipmentForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
-                        <input type="text" id="quickTracking" placeholder="Tracking # (e.g. TRK-2001)" required class="form-input">
-                        <input type="text" id="senderId" placeholder="Sender ID (e.g. 1)" required class="form-input">
-                        <input type="text" id="receiverName" placeholder="Receiver Name" required class="form-input">
-                        <input type="text" id="receiverAddress" placeholder="Receiver Address" required class="form-input">
-                        <input type="number" id="warehouseId" placeholder="Warehouse ID (e.g. 1)" class="form-input">
-                        <button type="submit" class="btn btn-primary" style="grid-column: span 1;">Create Package</button>
+                    <form id="quickShipmentForm" class="form-grid">
+                        <input type="text" id="quickTracking" placeholder="Tracking # (e.g. TRK-2001)" required>
+                        <input type="text" id="senderId" placeholder="Sender ID (e.g. 1)" required>
+                        <input type="text" id="receiverName" placeholder="Receiver Name" required>
+                        <input type="text" id="receiverAddress" placeholder="Receiver Address" required>
+                        <input type="number" id="warehouseId" placeholder="Warehouse ID (e.g. 1)">
+                        <button type="submit" class="btn-primary" style="grid-column: span 1;">Create Package</button>
                     </form>
                 </div>
             </div>
 
-         <!-- VIEW 2: SHIPMENTS -->
-<div id="shipmentsPage" class="page-view">
-    <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-            <h3 id="shipmentsTableTitle" style="color: #f8fafc;">All Active System Shipments</h3>
-            <span id="roleNoticeBadge" class="badge badge-info">Admin Control</span>
-        </div>
+            <!-- VIEW 2: SHIPMENTS -->
+            <div id="shipmentsPage" class="page-view">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                        <h3 id="shipmentsTableTitle" style="color: #f8fafc;">All Active System Shipments</h3>
+                        <span id="roleNoticeBadge" class="badge badge-info">Admin Control</span>
+                    </div>
 
-        <!-- SEARCH, FILTER & EXPORT BAR -->
-        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
-            <input type="text" id="shipmentSearchInput" placeholder="Search by tracking #, receiver, or destination..." class="form-input" style="flex: 1;">
-            <select id="statusFilterSelect" class="form-input" style="width: 180px;">
-                <option value="ALL">All Statuses</option>
-                <option value="PENDING">Pending</option>
-                <option value="IN_TRANSIT">In Transit</option>
-                <option value="DELIVERED">Delivered</option>
-            </select>
-            
-            <!-- EXPORT BUTTON ADDED HERE -->
-            <button onclick="exportShipmentsToCSV()" class="btn" style="background: #10b981; color: white; white-space: nowrap;">
-                📥 Export CSV
-            </button>
-        </div>
+                    <div class="filter-bar">
+                        <input type="text" id="shipmentSearchInput" placeholder="Search by tracking #, receiver, or destination...">
+                        <select id="statusFilterSelect" style="width: 180px;">
+                            <option value="ALL">All Statuses</option>
+                            <option value="PENDING">Pending</option>
+                            <option value="IN_TRANSIT">In Transit</option>
+                            <option value="DELIVERED">Delivered</option>
+                        </select>
+                        <button onclick="exportShipmentsToCSV()" class="btn-primary" style="background: #10b981; white-space: nowrap;">
+                            📥 Export CSV
+                        </button>
+                    </div>
 
-        <table class="data-table">
-            <thead>
-                <tr>
-                    <th>TRACKING #</th>
-                    <th>SENDER</th>
-                    <th>RECEIVER</th>
-                    <th>DESTINATION</th>
-                    <th>WAREHOUSE</th>
-                    <th>STATUS</th>
-                    <th class="admin-only">ACTIONS</th>
-                </tr>
-            </thead>
-            <tbody id="shipmentsTable">
-                <tr><td colspan="7" style="text-align: center; color: #94a3b8;">Loading shipment logs...</td></tr>
-            </tbody>
-        </table>
-    </div>
-</div>
-             
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TRACKING #</th>
+                                    <th>SENDER</th>
+                                    <th>RECEIVER</th>
+                                    <th>DESTINATION</th>
+                                    <th>WAREHOUSE</th>
+                                    <th>STATUS</th>
+                                    <th class="admin-only">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shipmentsTable">
+                                <tr><td colspan="7" style="text-align: center; color: #94a3b8;">Loading shipment logs...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <!-- VIEW 3: WAREHOUSES -->
             <div id="warehousesPage" class="page-view">
                 <div class="card admin-only" style="margin-bottom: 2rem;">
                     <h3 style="margin-top: 0; margin-bottom: 1rem; color: #f8fafc; font-size: 1.1rem;">Register New Warehouse Facility</h3>
-                    <form id="createWarehouseForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <form id="createWarehouseForm" class="form-grid">
                         <div>
                             <label style="font-size: 0.8rem; color: #94a3b8; display: block; margin-bottom: 0.25rem;">Facility Name</label>
-                            <input type="text" id="warehouseName" placeholder="e.g. Lahore Central Hub" required class="form-input">
+                            <input type="text" id="warehouseName" placeholder="e.g. Lahore Central Hub" required>
                         </div>
                         <div>
                             <label style="font-size: 0.8rem; color: #94a3b8; display: block; margin-bottom: 0.25rem;">Location / City</label>
-                            <input type="text" id="warehouseLocation" placeholder="e.g. Gulberg, Lahore" required class="form-input">
+                            <input type="text" id="warehouseLocation" placeholder="e.g. Gulberg, Lahore" required>
                         </div>
                         <div>
                             <label style="font-size: 0.8rem; color: #94a3b8; display: block; margin-bottom: 0.25rem;">Max Capacity (Packages)</label>
-                            <input type="number" id="warehouseCapacity" placeholder="e.g. 5000" required class="form-input">
+                            <input type="number" id="warehouseCapacity" placeholder="e.g. 5000" required>
                         </div>
                         <div style="display: flex; align-items: flex-end;">
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">+ Add Warehouse</button>
+                            <button type="submit" class="btn-primary" style="width: 100%;">+ Add Warehouse</button>
                         </div>
                     </form>
                 </div>
 
                 <div class="card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
                         <h3 style="margin: 0; color: #f8fafc; font-size: 1.1rem;">Active Storage Facilities</h3>
                         <span id="warehouseCountBadge" class="badge badge-info">0 Facilities</span>
                     </div>
 
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>FACILITY NAME</th>
-                                <th>LOCATION</th>
-                                <th>TOTAL CAPACITY</th>
-                                <th>CURRENT STATUS</th>
-                            </tr>
-                        </thead>
-                        <tbody id="warehousesTable">
-                            <tr><td colspan="5" style="text-align: center; color: #94a3b8;">Loading warehouse data...</td></tr>
-                        </tbody>
-                    </table>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>FACILITY NAME</th>
+                                    <th>LOCATION</th>
+                                    <th>TOTAL CAPACITY</th>
+                                    <th>CURRENT STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="warehousesTable">
+                                <tr><td colspan="5" style="text-align: center; color: #94a3b8;">Loading warehouse data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
-            <!-- VIEW 4: TRACK PACKAGE (FEATURE 3 TIMELINE ENHANCED) -->
+            <!-- VIEW 4: TRACK PACKAGE -->
             <div id="trackPage" class="page-view">
                 <div class="card">
                     <h3 style="margin-bottom: 0.5rem; color: #f8fafc;">Advanced Shipment Tracking</h3>
                     <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1.5rem;">Enter a tracking ID to view real-time movement and complete checkpoint logs.</p>
                     
-                    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
-                        <input type="text" id="trackInput" placeholder="Enter tracking code (e.g. TRK-2001)" class="form-input" style="flex: 1;">
-                        <button onclick="searchTracking()" class="btn btn-primary">Track Package</button>
+                    <div class="track-input-group">
+                        <input type="text" id="trackInput" placeholder="Enter tracking code (e.g. TRK-2001)">
+                        <button onclick="searchTracking()" class="btn-primary">Track Package</button>
                     </div>
 
-                    <div id="trackingResultCard" style="display: none; background: #0f172a; border-radius: 8px; padding: 1.5rem; border: 1px solid #334155;">
+                    <div id="trackingResultCard" style="display: none; background: #0f172a; border-radius: 8px; padding: 1.5rem; border: 1px solid #334155; margin-top: 1.5rem;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; border-bottom: 1px solid #334155; padding-bottom: 1rem;">
                             <div>
                                 <h4 id="trackHeader" style="color: #60a5fa; font-size: 1.2rem; margin-bottom: 0.25rem;">Package TRK-2001</h4>
@@ -444,14 +229,14 @@
         </div>
     </div>
 
-    <!-- UPDATE STATUS MODAL (ADMIN ONLY) -->
+    <!-- UPDATE STATUS MODAL -->
     <div id="statusModal" class="modal-backdrop">
-        <div class="card" style="width: 400px; max-width: 90%;">
+        <div class="modal-card">
             <h3 style="margin-bottom: 1rem; color: #f8fafc;">Update Shipment Checkpoint</h3>
             <input type="hidden" id="modalShipmentId">
             <div class="form-group">
                 <label>Status</label>
-                <select id="modalStatusSelect" class="form-input">
+                <select id="modalStatusSelect" class="styled-select">
                     <option value="PENDING">PENDING</option>
                     <option value="IN_TRANSIT">IN_TRANSIT</option>
                     <option value="DELIVERED">DELIVERED</option>
@@ -461,9 +246,9 @@
                 <label>Current Location Checkpoint</label>
                 <input type="text" id="modalLocationInput" placeholder="e.g. Lahore Sorting Facility" class="form-input">
             </div>
-            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
-                <button id="cancelModalBtn" class="btn" style="background: #475569; color: white;">Cancel</button>
-                <button id="saveStatusBtn" class="btn btn-primary">Save Checkpoint</button>
+            <div class="modal-actions">
+                <button id="cancelModalBtn" class="btn-secondary">Cancel</button>
+                <button id="saveStatusBtn" class="btn-primary">Save Checkpoint</button>
             </div>
         </div>
     </div>
