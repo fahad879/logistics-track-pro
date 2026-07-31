@@ -52,6 +52,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateAuthUI();
 
+    // Password Eye (Toggle Visibility) Injection
+    const authPassword = document.getElementById('authPassword');
+    if (authPassword && !document.getElementById('togglePasswordEye')) {
+        const passwordWrapper = document.createElement('div');
+        passwordWrapper.style.position = 'relative';
+        passwordWrapper.style.display = 'flex';
+        passwordWrapper.style.alignItems = 'center';
+
+        authPassword.parentNode.insertBefore(passwordWrapper, authPassword);
+        passwordWrapper.appendChild(authPassword);
+
+        const toggleEyeBtn = document.createElement('button');
+        toggleEyeBtn.type = 'button';
+        toggleEyeBtn.id = 'togglePasswordEye';
+        toggleEyeBtn.innerHTML = '👁️';
+        toggleEyeBtn.style.cssText = `
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #94a3b8;
+            outline: none;
+        `;
+
+        passwordWrapper.appendChild(toggleEyeBtn);
+
+        toggleEyeBtn.addEventListener('click', () => {
+            const isPassword = authPassword.getAttribute('type') === 'password';
+            authPassword.setAttribute('type', isPassword ? 'text' : 'password');
+            toggleEyeBtn.innerHTML = isPassword ? '🙈' : '👁️';
+        });
+    }
+
     // Dynamic Role Selector Injection
     const authForm = document.getElementById('authForm');
     if (authForm && !document.getElementById('roleGroup')) {
@@ -326,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 let allShipments = [];
-let currentlyRenderedShipments = []; // Track active table state for CSV exports
+let currentlyRenderedShipments = [];
 
 function isUserAdmin() {
     const user = JSON.parse(localStorage.getItem('user')) || {};
@@ -478,7 +513,6 @@ async function fetchWarehouses() {
     }
 }
 
-// ADVANCED SHIPMENT TRACKING & CHECKPOINT TIMELINE
 async function searchTracking() {
     const trackingNum = document.getElementById('trackInput').value.trim();
     const resultCard = document.getElementById('trackingResultCard');
@@ -557,8 +591,6 @@ function closeStatusModal() {
     document.getElementById('statusModal').style.display = 'none';
 }
 
-// CSV Export Handler
-// CSV Export Handler (Fixed for Excel formatting & Blob downloads)
 function exportShipmentsToCSV() {
     const exportData = currentlyRenderedShipments.length > 0 ? currentlyRenderedShipments : allShipments;
 
@@ -567,7 +599,6 @@ function exportShipmentsToCSV() {
         return;
     }
 
-    // Explicitly quote all header columns
     const headers = ['"Tracking Number"', '"Sender"', '"Receiver Name"', '"Destination"', '"Warehouse"', '"Status"'];
     
     const rows = exportData.map(s => [
@@ -579,10 +610,8 @@ function exportShipmentsToCSV() {
         `"${String(s.status || '').replace(/"/g, '""')}"`
     ]);
 
-    // Build standard CSV string with UTF-8 BOM byte order mark (\uFEFF)
     const csvString = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\r\n');
 
-    // Create a Blob object instead of encodeURI to prevent parameter truncation
     const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     
